@@ -17,6 +17,10 @@ export const api: Get = async (path) => {
 };
 
 export const MAX_PAGES = 40;
+// 12-01: a 6.6k-comment FOREIGN thread capped every run. sort=new puts newer roots first and replies to us
+// nest under our roots, so a capped foreign walk reads clean only if every root we posted there is in it.
+export const cappedBlind = (t: Pick<Tree, "capped" | "comments">, own: boolean, ours: string[]) =>
+  t.capped && (own || !ours.length || ours.some(id => !t.comments.some(n => n.id === id)));
 // Follows next_cursor until has_more=false. `until` stops early once it returns true (a --find hit).
 export async function walkTree(postId: string, { sort = "new", get = api, until }: { sort?: string; get?: Get; until?: (n: Node) => boolean } = {}): Promise<Tree> {
   const comments: Node[] = [], roots: any[] = [], ids = new Set<string>();
