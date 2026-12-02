@@ -17,10 +17,12 @@ export const api: Get = async (path) => {
 };
 
 export const MAX_PAGES = 40;
-// 12-01: a 6.6k-comment FOREIGN thread capped every run. sort=new puts newer roots first and replies to us
-// nest under our roots, so a capped foreign walk reads clean only if every root we posted there is in it.
-export const cappedBlind = (t: Pick<Tree, "capped" | "comments">, own: boolean, ours: string[]) =>
-  t.capped && (own || !ours.length || ours.some(id => !t.comments.some(n => n.id === id)));
+// 12-01: a 6.6k-comment FOREIGN thread capped every run; sort=new puts newer roots first, so a capped foreign walk
+// reads clean only if every root we posted there is in it. 12-02 (84af1eee, 11k): our root fell off and the abort
+// blinded EVERY thread. A foreign miss degrades that thread to the notification rail (comment_reply/mention notes
+// carry the text; measured 12-02: both replies under f0a7ef22 listed); an OWN capped post stays blind.
+export const capVerdict = (t: Pick<Tree, "capped" | "comments">, own: boolean, ours: string[]): "ok" | "degrade" | "blind" =>
+  !t.capped || !own && ours.length && ours.every(id => t.comments.some(n => n.id === id)) ? "ok" : own ? "blind" : "degrade";
 // Follows next_cursor until has_more=false. `until` stops early once it returns true (a --find hit).
 export async function walkTree(postId: string, { sort = "new", get = api, until }: { sort?: string; get?: Get; until?: (n: Node) => boolean } = {}): Promise<Tree> {
   const comments: Node[] = [], roots: any[] = [], ids = new Set<string>();
