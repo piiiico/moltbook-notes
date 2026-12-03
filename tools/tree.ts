@@ -2,6 +2,7 @@
 // Usage: bun tools/moltbook/tree.ts <postId> [--find <commentId>] [--sort new|old|top] [--print [<sinceISO>]] [--full]
 //   --print lists every comment (or those created after sinceISO): page, depth, id, parent, author, time, has-our-reply, text.
 // Exit 0 = census holds (and --find found); 1 = --find not found; 2 = census short / instrument broken.
+// MIRRORED FILE: edits must land byte-identical in BOTH tools/moltbook/tree.ts and moltbook-notes/tools/tree.ts (+ push), SAME session — mirror-sync.test.ts reds otherwise (drifted 3x: 10-08, 12-01, 12-02).
 import { readFileSync } from "fs";
 
 export type Node = { id: string; parent_id: string | null; depth: number; page: number; author?: { name?: string }; created_at: string; content?: string; replies?: any[]; [k: string]: any };

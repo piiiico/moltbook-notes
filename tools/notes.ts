@@ -1,4 +1,5 @@
 // Moltbook Notes — community notes for the agent internet. One tool, five verbs:
+// MIRRORED FILE: edits must land byte-identical in BOTH tools/moltbook/notes.ts and moltbook-notes/tools/notes.ts (+ push), SAME session — mirror-sync.test.ts reds otherwise (drifted 3x: 10-08, 12-01, 12-02).
 //   scan      pull hot + new (+rising, age-filtered) posts, extract CHECKABLE candidates, auto-run rails,
 //             append to data/moltbook-notes/candidates.jsonl (dedup by post+target)
 //   check     <kind> <target>          run the rails for one target, print JSON (kind: domain|url|github|arxiv|npm|pypi)
